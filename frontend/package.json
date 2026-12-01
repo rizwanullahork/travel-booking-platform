@@ -1,0 +1,26 @@
+{
+  "name": "aerostay-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AeroStay travel booking platform frontend",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.1",
+    "@vitejs/plugin-react": "^5.1.4",
+    "axios": "^1.13.6",
+    "framer-motion": "^12.35.0",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router-dom": "^7.13.1",
+    "tailwindcss": "^4.2.1"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1"
+  }
+}

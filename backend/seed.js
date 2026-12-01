@@ -2,7 +2,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import connectDB from './config/db.js';
+import connectDB from './database/db.js';
 import User from './models/User.js';
 import Flight from './models/Flight.js';
 import Hotel from './models/Hotel.js';

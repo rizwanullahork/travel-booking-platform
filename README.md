@@ -19,26 +19,34 @@ A full-stack **MERN** (MongoDB, Express, React, Node.js) web application for sea
 ## Project Structure
 
 ```text
-Flight/
+travel-booking-platform/
 ├── backend/
-│   ├── config/          # MongoDB connection
+│   ├── controllers/     # Auth, Flight, Hotel, and Booking route handlers
 │   ├── data/            # Seed sample users, flights, and hotels
+│   ├── database/        # MongoDB connection
 │   ├── middleware/      # JWT auth & admin guards
 │   ├── models/          # Mongoose schemas (User, Flight, Hotel, Booking)
 │   ├── routes/          # Express API routes
-│   ├── utils/           # JWT token generator
+│   ├── utils/           # JWT token generator & helper utilities
 │   ├── .env.example     # Environment variables template
+│   ├── .gitignore
+│   ├── index.js         # Express app entry point
+│   ├── package.json
 │   ├── seed.js          # Database seed CLI script
-│   └── server.js        # Express app entry point
+│   └── vercel.json
 ├── frontend/
+│   ├── public/          # Static assets
 │   ├── src/
 │   │   ├── components/  # Navbar, Footer, SearchForm, FlightCard, HotelCard
 │   │   ├── context/     # AuthContext
 │   │   └── pages/       # Home, Results, Details, Checkout, Dashboard, Admin, Auth
+│   ├── .gitignore
 │   ├── index.html
+│   ├── package.json
+│   ├── README.md
+│   ├── vercel.json
 │   └── vite.config.js
 ├── .gitignore
-├── package.json         # Root scripts & frontend dependencies
 └── README.md
 ```
 
@@ -52,13 +60,13 @@ Flight/
 ### 1. Install Dependencies
 
 ```bash
-# Install frontend dependencies from root
-npm install
-
 # Install backend dependencies
 cd backend
 npm install
-cd ..
+
+# Install frontend dependencies
+cd ../frontend
+npm install
 ```
 
 ### 2. Configure Environment Variables
@@ -71,10 +79,17 @@ MONGO_URI=mongodb://127.0.0.1:27017/travelbooking
 JWT_SECRET=your_super_secret_jwt_key_here
 ```
 
+Create `frontend/.env` if connecting to a remote backend:
+
+```env
+VITE_API_URL=https://travel-booking-backend-phi.vercel.app
+```
+
 ### 3. Seed Sample Data (Optional)
 
 ```bash
-npm run seed
+cd backend
+npm run data:import
 ```
 
 Demo accounts created by the seed script:
@@ -83,22 +98,14 @@ Demo accounts created by the seed script:
 
 ### 4. Run the Application
 
-Open two terminals in the project root:
+Open two terminals:
 
 ```bash
 # Terminal 1: Start backend API (port 5000)
+cd backend
 npm run server
 
 # Terminal 2: Start frontend Vite dev server (port 5173)
+cd frontend
 npm run dev
 ```
-
-## Available Root Scripts
-
-- `npm run dev` — Start Vite frontend dev server
-- `npm run build` — Build frontend for production (`frontend/dist`)
-- `npm run preview` — Preview production frontend build
-- `npm run server` — Run backend with Nodemon
-- `npm run backend` — Run backend with Node
-- `npm run seed` — Import sample data into MongoDB
-- `npm run seed:destroy` — Remove all seeded data from MongoDB
